@@ -1,0 +1,8 @@
+for (int i = 0; i< notas.lenght; i ++){
+
+}
+
+for (int novaVar : nomeVar) {}
+for (int valor : notas){
+    System.out.println(valor);
+}
