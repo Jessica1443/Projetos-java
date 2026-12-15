@@ -12,7 +12,7 @@ import javax.swing.JTextField;
 
 public class JanelaRestaurante {
     //metodo que permite desenhar a GUI
-    public void criarJanela(Entrada e1, Entrada e2, PratoCarne pc1, PratoCarne pc2){
+    public void criarJanela(Entrada e1, Entrada e2, PratoCarne pc1, PratoCarne pc2, PratoPeixe pp1, PratoPeixe pp2, Sobremesa sob1, Sobremesa sob2, Bebida be1, Bebida be2, Bebida be3){
        //CRIAR A JANELA
         JFrame janela = new JFrame("Restaurante Java");
 
@@ -158,6 +158,27 @@ public class JanelaRestaurante {
             }
         });
 
+        
+        btnPp.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                criarJanelaPratoPeixe(pp1, pp2);
+            }
+        });
+
+        btnSobremesa.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                criarJanelaSobremesa(sob1, sob2);
+            }
+        });
+
+        btnBebidas.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                criarJanelaBebida(be1, be2, be3);
+            }
+        });
+
+
+
         //Adicionar o btn À janela
         janela.add(lblNome);
         janela.add(txtNome);
@@ -234,7 +255,7 @@ public class JanelaRestaurante {
     }
 
 
-    public void criarJanelaPratoCarne(PratoCarne pc1, PratoCarne pc2, PratoPeixe pp1, PratoPeixe pp2) {
+    public void criarJanelaPratoCarne(PratoCarne pc1, PratoCarne pc2) {
     //Criar janela secundaria
         JFrame janelaPratoCarne = new JFrame("PratoCarne");
         janelaPratoCarne.setSize(400, 300);
@@ -289,7 +310,7 @@ public class JanelaRestaurante {
         janelaPratoCarne.setVisible(true);
     }
 
-    public void criarJanelaPratoPeixe(PratoPeixe p1, PratoPeixe pp2) {
+    public void criarJanelaPratoPeixe(PratoPeixe pp1, PratoPeixe pp2) {
     //Criar janela secundaria
         JFrame janelaPratoPeixe = new JFrame("PratoPeixes");
         janelaPratoPeixe.setSize(400, 300);
@@ -302,7 +323,7 @@ public class JanelaRestaurante {
         título.setBounds(10, 20, 380, 30);
         título.setHorizontalAlignment(JLabel.CENTER); //Alinha o texto ao centro
 
-        PratoPeixe pp1;
+
         //Primeiro prato
         JButton btnPp1 = new JButton(pp1.getNome() + ": " + 
                 String.format(                                    //Formata a String
@@ -335,14 +356,139 @@ public class JanelaRestaurante {
         });
 
         janelaPratoPeixe.add(título);
-        janelaPratoPeixe.add(btnPc1);
-        janelaPratoPeixe.add(btnPc2);
+        janelaPratoPeixe.add(btnPp1);
+        janelaPratoPeixe.add(btnPp2);
         janelaPratoPeixe.add(btnVolta);
 
         
 
         //Mostrar Janela PratoCarne
-        janelaPratoCarne.setVisible(true);
+        janelaPratoPeixe.setVisible(true);
+    }
+
+    public void criarJanelaSobremesa(Sobremesa sob1, Sobremesa sob2) {
+    //Criar janela secundaria
+        JFrame janelaSobremesa = new JFrame("Sobremesas");
+        janelaSobremesa.setSize(400, 300);
+        janelaSobremesa.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+        janelaSobremesa.setLayout(null);
+        janelaSobremesa.setLocationRelativeTo(null);
+
+        //Título
+        JLabel título = new JLabel("Sobremesas Disponíveis: ");
+        título.setBounds(10, 20, 380, 30);
+        título.setHorizontalAlignment(JLabel.CENTER); //Alinha o texto ao centro
+
+
+        //Primeira Sobremesa
+        JButton btnSob1 = new JButton(sob1.getNome() + ": " + 
+                String.format(                                    //Formata a String
+                Locale.forLanguageTag("pt-PT"),
+                "%.2f", //Inicio do especificador do formato. 2 casasdecimais
+                sob1.getPreco() )//Valor a fomatar
+                + "€" //Simbolo do euro
+       );
+        btnSob1.setBounds(90, 80, 150, 40);
+
+        //Segunda Sobremesa
+        JButton btnSob2 = new JButton(sob2.getNome() + ": " + 
+                String.format(                                    //Formata a String
+                    Locale.forLanguageTag("pt-PT"),
+                    "%.2f", //Inicio do especificador do formato. 2 casasdecimais
+                    sob2.getPreco() )//Valor a fomatar
+                    + "€" //Simbolo do euro
+       );
+        btnSob2.setBounds(90, 130, 150, 40);
+
+        //Botão voltar
+        JButton btnVolta = new JButton("Voltar");
+        btnVolta.setBounds(90, 200, 150, 40);
+
+        //Atribuir um evento ao botão
+        btnVolta.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e){
+                janelaSobremesa.dispose();
+            }
+        });
+
+        janelaSobremesa.add(título);
+        janelaSobremesa.add(btnSob1);
+        janelaSobremesa.add(btnSob2);
+        janelaSobremesa.add(btnVolta);
+
+        
+
+        //Mostrar Janela Sobremesa
+        janelaSobremesa.setVisible(true);
+    }
+
+    
+    public void criarJanelaBebida(Bebida be1, Bebida be2, Bebida be3) {
+    //Criar janela secundaria
+        JFrame janelaBebidas = new JFrame("Bebidas");
+        janelaBebidas.setSize(400, 300);
+        janelaBebidas.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+        janelaBebidas.setLayout(null);
+        janelaBebidas.setLocationRelativeTo(null);
+
+        //Título
+        JLabel título = new JLabel("Bebidas Disponíveis: ");
+        título.setBounds(10, 20, 380, 30);
+        título.setHorizontalAlignment(JLabel.CENTER); //Alinha o texto ao centro
+
+
+        //Primeira Bebida
+        JButton btnBe1 = new JButton(be1.getNome() + ": " + 
+                String.format(                                    //Formata a String
+                Locale.forLanguageTag("pt-PT"),
+                "%.2f", //Inicio do especificador do formato. 2 casasdecimais
+                be1.getPreco() )//Valor a fomatar
+                + "€" //Simbolo do euro
+       );
+        btnBe1.setBounds(90, 80, 150, 40);
+
+        //Segunda Bebida
+        JButton btnBe2 = new JButton(be2.getNome() + ": " + 
+                String.format(                                    //Formata a String
+                    Locale.forLanguageTag("pt-PT"),
+                    "%.2f", //Inicio do especificador do formato. 2 casasdecimais
+                    be2.getPreco() )//Valor a fomatar
+                    + "€" //Simbolo do euro
+       );
+        btnBe2.setBounds(90, 130, 150, 40);
+
+        //Terceira Bebida
+        JButton btnBe3 = new JButton(be3.getNome() + ": " + 
+                String.format(                                    //Formata a String
+                    Locale.forLanguageTag("pt-PT"),
+                    "%.2f", //Inicio do especificador do formato. 2 casasdecimais
+                    be3.getPreco() )//Valor a fomatar
+                    + "€" //Simbolo do euro
+       );
+        btnBe2.setBounds(90, 130, 150, 40);
+
+
+        //Botão voltar
+        JButton btnVolta = new JButton("Voltar");
+        btnVolta.setBounds(90, 200, 150, 40);
+
+        //Atribuir um evento ao botão
+        btnVolta.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e){
+                janelaBebidas.dispose();
+            }
+        });
+
+        janelaBebidas.add(título);
+        janelaBebidas.add(btnBe1);
+        janelaBebidas.add(btnBe2);
+        janelaBebidas.add(btnBe3);
+        janelaBebidas.add(btnVolta);
+
+        
+
+        //Mostrar Janela Sobremesa
+        janelaBebidas.setVisible(true);
     }
 
 }

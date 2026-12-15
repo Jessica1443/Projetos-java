@@ -43,16 +43,17 @@ public class Menu {
                     mostrarEntrada(entrada1);
                     break;
                 case 2:
-                    escolherCarne(input, enc1, pratoCarne1, pratoCarne1);
+                    escolherCarne(input, enc1, pratoCarne1, pratoCarne2);
                     break;
                 case 3:
                     escolherPeixe(input, enc1, pratoPeixe1, pratoPeixe2);
                     break;
                 case 4:
-                    mostrarSobremesa(sobremesa1);
+                    escolherSobremesa(input, enc1, sobremesa1, sobremesa2);
+                    break;
                 case 5:
                     if(idade >= 18){
-                        bebidaEscolhida(input, enc1, bebida1, bebida1, bebida1);
+                        escolherBebida(input, enc1, bebida1, bebida2, bebida3);
                     }else{
                         m1.mostrarDespedida();
                     }  
@@ -137,52 +138,6 @@ public class Menu {
         encomenda.adicionarProduto(preco, quantidade);
     }
 
-    //Permite selecionar a bebida escolhida pelo user
-    public void bebidaEscolhida(Scanner input, Encomenda encomenda, Bebida be1, Bebida be2, Bebida be3){
-
-        if(idade < 18){
-            System.out.println("Bebidas indisponíveis para menores de 18 anos");
-            return;
-        }
-        
-        System.out.println("\n== BEBIDAS ==");
-        System.out.println("1- "+ be1.getNome());
-        System.out.println("2- "+ be2.getNome());
-        System.out.println("2- "+ be3.getNome());
-        
-        System.out.println("Escolha a bebida: ");
-        int escolha = input.nextInt();
-
-        double preco = 0;
-
-        Bebida bebidaEscolhida;
-        switch (escolha) {
-            case 1: 
-                bebidaEscolhida = be1;
-                break;
-            case 2: 
-                bebidaEscolhida = be2;
-                break;
-            case 3:
-                bebidaEscolhida = be3;
-                break;
-            default:
-                System.out.println("Bebida Inválido");
-                return;
-        }
-
-        if(bebidaEscolhida.isAlcoolica() && idade < 18){
-            System.out.println("Bebida não permitida");
-            return;
-        }
-
-        //Pedir quantidade de pratos ao user 
-        System.out.println("Quantidade: ");
-        int quantidade = input.nextInt();
-
-        encomenda.adicionarProduto(preco, quantidade);
-    }
-
 
     //Permite selecionar o peixe escolhida pelo user
     public void escolherPeixe(Scanner input, Encomenda encomenda, PratoPeixe pratoPeixe1, PratoPeixe pratoPeixe2){
@@ -214,7 +169,7 @@ public class Menu {
         encomenda.adicionarProduto(preco, quantidade);
     }
 
-        //Permite selecionar a Sobremesa escolhida pelo user
+    //Permite selecionar a Sobremesa escolhida pelo user
     public void escolherSobremesa(Scanner input, Encomenda encomenda, Sobremesa sob1, Sobremesa sob2){
         System.out.println("---> Lista de Sobremesa");
         System.out.println("1- Bolo de Chocolate");
@@ -244,30 +199,58 @@ public class Menu {
         encomenda.adicionarProduto(preco, quantidade);
     }
 
+    // Permite selecionar a Bebida escolhida pelo user
+      public void escolherBebida(Scanner input, Encomenda encomenda, Bebida be1, Bebida be2, Bebida be3 )
+      {
 
-
-    public void mostrarSobremesa(Sobremesa sobremesa1){
-        System.out.println("--------- Sobremesa ------------");
-    }
-
-    public void mostrarBebida(Bebida bebida1 ){
-        System.out.println("--------- Bebida ------------");
-        if(bebida1.isAlcoolica() && idade <18){
-            bebidaEscolhida(null, null, bebida1, bebida1, bebida1);
+        if(idade<18){
             System.out.println("Bebidas indisponiveis para menores de 18 anos");
-        } else{
-            System.out.println("----- Bebida ------");
-             bebida1.mostrarDetalhes();
+            return;
         }
-  
-        System.out.println("-- Menu --");
-        System.out.println("1 - Entrada");
-        System.out.println("2 - Prato Carne");
-        System.out.println("3 - Prato Peixe");
-        System.out.println("4 - Sobremesa");
 
 
+        System.out.println("\n== Bebida ==");
+        System.out.println("1 - " + be1.getNome());
+        System.out.println("2 - " + be2.getNome());
+        System.out.println("3 - " + be3.getNome());
+
+      System.out.println("Escolha a Bebida: ");
+      int escolha = input.nextInt();
+
+      Bebida bebidaEscolhida;
+
+      switch (escolha) {
+        case 1:
+           bebidaEscolhida = be1;
+            break;
+        case 2:
+            bebidaEscolhida = be2;
+            break;
+        case 3:
+            bebidaEscolhida = be3;
+            break;    
+        default:
+            System.out.println("Bebida Inválida!");
+            return;
+      }
+
+      if(bebidaEscolhida.isAlcoolica() && idade < 18){
+        System.out.println("Bebida não permitida!");
+        return;
+      }
+
+      //Pedir quantidade de pratos ao user
+      System.out.println("Quantidade: ");
+      int quantidade = input.nextInt();
+
+      encomenda.adicionarProduto(bebidaEscolhida.getPreco(), quantidade);
     }
+
+
+
+
+    
+    
 
     
 

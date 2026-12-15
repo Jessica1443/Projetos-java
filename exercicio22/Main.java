@@ -4,27 +4,26 @@ import java.util.Scanner;
 
 public class Main {
     public static void main(String[] args) {
-        // Scanner input = new Scanner(System.in);
+        Scanner input = new Scanner(System.in);
 
-        
+        //Criar aqui a janela - Instanciar 
+        JanelaRestaurante jr1 = new JanelaRestaurante();
         
         // //Pedir o nome
-        //  System.out.println("Insira o seu nome: ");
-        //  String nome = input.nextLine();
+        System.out.println("Insira o seu nome: ");
+        String nome = input.nextLine();
         
         //Pedir idade
-        //  System.out.println("Insira a idade: ");
-        //  int idade = input.nextInt();
+        System.out.println("Insira a idade: ");
+        int idade = input.nextInt();
         
         System.out.println();
         
         //Objetos das diversas classes - iNSTANCIAÇão das classes
-        //  
-        //Chamada dos métodos
-        // mensagem1.mensagemDeBoasVindas();
-        
-        //Apresentar os detalhes
-        
+         
+        Mensagem msg1 = new Mensagem(nome);
+        Menu menu = new Menu(idade);
+       
         //Testar a class Entrada
         Entrada e1 = new Entrada("sopa", 2.50);
         Entrada e2 = new Entrada("Cesto de Pão", 1.50);
@@ -56,16 +55,13 @@ public class Main {
         enc1.adicionarProduto(pp1.getPreco(), 2);
         enc1.adicionarProduto(sob1.getPreco(), 2);
         
-        //Criar aqui a janela - Instanciar 
-        JanelaRestaurante jr1 = new JanelaRestaurante();
-        jr1.criarJanela(e1, e2, pc1, pc2);
-
-        // enc1.mostrarResumo();
+        enc1.mostrarResumo();
 
         //Chamada da classe do meu - menu Iterativo
-        // menu1.menuAdulto(input, mensagem1, enc1, e1, e2, pc1, pc2, pp1, pp2, sob1, sob2, be1, be2, be3);
+        menu.menuAdulto(input, msg1, enc1, e1, e2, pc1, pc2,
+                pp1, pp2, sob1, sob2, be1, be2, be3);
 
-        // input.close();
+        input.close();
    
     }
 
